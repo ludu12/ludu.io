@@ -3,6 +3,7 @@ import { expect, it, vi } from 'vite-plus/test';
 import Home from './page';
 
 vi.mock('@/components/spotify-card', () => ({ default: () => null }));
+vi.mock('@/components/advent-of-code-card', () => ({ default: () => null }));
 
 it('shows the intro, resume and contact links', () => {
   render(<Home />);

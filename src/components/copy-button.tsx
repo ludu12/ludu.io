@@ -32,7 +32,7 @@ export default function CopyButton({ text, label }: CopyButtonProps) {
       onClick={copy}
       aria-label={copied ? 'Copied' : label}
       title={copied ? 'Copied' : label}
-      className="cursor-pointer p-1 align-middle text-primary-700 transition hover:text-primary-800"
+      className="cursor-pointer p-1 align-middle text-accent transition hover:text-accent-hover"
     >
       {copied ? <FaCheck aria-hidden /> : <FaRegCopy aria-hidden />}
     </button>

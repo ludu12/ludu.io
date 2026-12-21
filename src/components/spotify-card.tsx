@@ -2,6 +2,7 @@ import { cacheLife } from 'next/cache';
 import Image from 'next/image';
 import { FaSpotify } from 'react-icons/fa';
 import { getLatestSong } from '@/lib/spotify';
+import Card from './card';
 
 async function getSong() {
   'use cache';
@@ -23,13 +24,10 @@ export default async function SpotifyCard() {
   if (!song) return null;
 
   return (
-    <section className="my-8 max-w-sm rounded border border-gray-200 p-4 shadow-lg">
-      <div className="flex items-center justify-between pb-3">
-        <h2 className="text-xl font-bold">
-          {song.isPlaying ? 'Now Playing' : 'Recently Played'}
-        </h2>
-        <FaSpotify aria-hidden />
-      </div>
+    <Card
+      title={song.isPlaying ? 'Now Playing' : 'Recently Played'}
+      icon={<FaSpotify aria-hidden />}
+    >
       <div className="flex items-start gap-4">
         {song.albumCoverUrl && (
           <Image
@@ -42,13 +40,13 @@ export default async function SpotifyCard() {
         <div className="min-w-0">
           <a
             href={song.url}
-            className="font-bold leading-tight text-primary-700 transition hover:text-primary-800 hover:underline"
+            className="font-bold leading-tight text-accent transition hover:text-accent-hover hover:underline"
           >
             {song.title}
           </a>
-          <p className="text-sm text-gray-700">{song.artist}</p>
+          <p className="text-sm text-muted">{song.artist}</p>
         </div>
       </div>
-    </section>
+    </Card>
   );
 }
