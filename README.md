@@ -27,6 +27,8 @@ Checks and tests use [Vite+](https://viteplus.dev/) (Vitest, Oxlint and Oxfmt), 
 
 Vercel deploys `main` to production. Other branches only get a preview if their name starts with `preview/`, such as `preview/new-homepage`. This is set in `vercel.json`.
 
+Dependabot opens update PRs once a month, set in `.github/dependabot.yml`.
+
 ## Spotify
 
 The homepage shows what I'm listening to, refreshed about once a minute. The card is hidden if Spotify can't be reached.
