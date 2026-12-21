@@ -5,6 +5,7 @@ import {
   FaRegEnvelope,
   FaTwitter,
 } from 'react-icons/fa';
+import SpotifyCard from '@/components/spotify-card';
 
 const linkClass = 'text-primary-700 transition hover:text-primary-800';
 
@@ -47,6 +48,7 @@ export default function Home() {
           </a>{' '}
           directly.
         </p>
+        <SpotifyCard />
       </main>
       <footer className="flex justify-around py-4 text-lg">
         {socials.map(({ label, href, Icon }) => (
