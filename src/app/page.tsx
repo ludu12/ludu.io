@@ -1,10 +1,12 @@
 import Link from 'next/link';
 import { FaGithub, FaLinkedin, FaRegEnvelope } from 'react-icons/fa';
+import AdventOfCodeCard from '@/components/advent-of-code-card';
 import CopyButton from '@/components/copy-button';
 import SpotifyCard from '@/components/spotify-card';
+import Work from '@/components/work';
 
 const email = 'luke@ludu.io';
-const linkClass = 'text-primary-700 transition hover:text-primary-800';
+const linkClass = 'text-accent transition hover:text-accent-hover';
 
 const socials = [
   { label: 'GitHub', href: 'https://github.com/ludu12', Icon: FaGithub },
@@ -27,8 +29,8 @@ export default function Home() {
       <main className="flex-1 py-8">
         <h1 className="my-2 text-3xl font-bold">Hi, I&apos;m Luke</h1>
         <p className="my-4">
-          I&apos;m a software consultant from Des Moines. This is my personal
-          website.
+          I&apos;m a software consultant and tech lead from Des Moines. This is
+          my personal website.
         </p>
         <p className="my-4">
           You can find my resume{' '}
@@ -45,7 +47,11 @@ export default function Home() {
           </a>{' '}
           <CopyButton text={email} label="Copy email address" />
         </p>
-        <SpotifyCard />
+        <Work />
+        <div className="grid items-start gap-6 sm:grid-cols-2">
+          <SpotifyCard />
+          <AdventOfCodeCard />
+        </div>
       </main>
       <footer className="flex justify-around py-4 text-lg">
         {socials.map(({ label, href, Icon }) => (
