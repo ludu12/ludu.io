@@ -8,7 +8,7 @@ Independent software consultant and tech lead with a decade of experience. I mos
 
 ### Dunscombe Consulting LLC [May 2022 – Present]{.date}
 
-My independent software consultancy. I use Claude Code and GitHub Copilot heavily on both current projects.
+My independent software consultancy. Agentic coding power user with Claude Code and GitHub Copilot.
 
 #### [kmōdo](https://www.kmodo.ai/team), Senior Technology Director [May 2022 – Present]{.date}
 
@@ -30,6 +30,7 @@ Software consultant on client projects. After May 2022, I finished the remaining
 #### [ALMACO](https://www.almaco.com/) [Jan 2022 – Jul 2022]{.date}
 
 - On-planter progressive web app for seed treatment (React)
+- Hand-rolled a Kalman filter to smooth onboard GPS measurements
 
 #### [DP Techlink](https://www.dptechlink.com/) [Jun 2019 – Jun 2022]{.date}
 
