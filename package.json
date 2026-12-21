@@ -31,7 +31,7 @@
     "geist": "^1.10.0",
     "jsdom": "^31.3.0",
     "tailwindcss": "4.3.3",
-    "typescript": "^5",
+    "typescript": "^7",
     "vite-plus": "1.11.1"
   },
   "engines": {
