@@ -16,8 +16,12 @@ npm run dev
 Other scripts:
 
 - `npm run build` / `npm run start`: production build and server
-- `npm run lint` and `npm run type-check`
+- `npm run check`: formatting, linting and type checks (`npm run lint` and `npm run type-check` run them separately)
+- `npm run format`: format all files
+- `npm test`: run the tests, or `npm run test:watch` to rerun them on changes
 - `npm run resume`: regenerate `public/resume.pdf` from `content/resume.md` (requires pandoc and xelatex)
+
+Checks and tests use [Vite+](https://viteplus.dev/) (Vitest, Oxlint and Oxfmt), configured in `vite.config.ts`. Next.js still runs `dev` and `build`, so don't use `vp dev` or `vp build`. Pull requests run `check`, `test` and `build` in GitHub Actions.
 
 ## Spotify
 

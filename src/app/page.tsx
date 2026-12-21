@@ -1,16 +1,15 @@
 import Link from 'next/link';
-import {
-  FaGithub,
-  FaLinkedin,
-  FaRegEnvelope,
-  FaTwitter,
-} from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaRegEnvelope, FaTwitter } from 'react-icons/fa';
 import SpotifyCard from '@/components/spotify-card';
 
 const linkClass = 'text-primary-700 transition hover:text-primary-800';
 
 const socials = [
-  { label: 'Twitter', href: 'https://twitter.com/LukeDunscombe', Icon: FaTwitter },
+  {
+    label: 'Twitter',
+    href: 'https://twitter.com/LukeDunscombe',
+    Icon: FaTwitter,
+  },
   { label: 'GitHub', href: 'https://github.com/ludu12', Icon: FaGithub },
   {
     label: 'LinkedIn',
@@ -36,6 +35,7 @@ export default function Home() {
         </p>
         <p className="my-4">
           You can find my resume{' '}
+          {/* oxlint-disable-next-line nextjs/no-html-link-for-pages -- a file, not a page */}
           <a href="/resume.pdf" className={linkClass}>
             here
           </a>

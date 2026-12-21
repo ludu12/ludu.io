@@ -2,15 +2,16 @@
   "name": "ludu.io",
   "version": "2.0.0",
   "private": true,
-  "engines": {
-    "node": "26.x"
-  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
-    "type-check": "next typegen && tsc --noEmit",
+    "check": "next typegen && vp check --continue-on-error",
+    "lint": "next typegen && vp lint",
+    "format": "vp fmt",
+    "type-check": "next typegen && vp check --no-fmt --no-lint",
+    "test": "vp test run",
+    "test:watch": "vp test watch",
     "resume": "node scripts/build-resume.mjs",
     "spotify:auth": "node --env-file=.env.local scripts/spotify-auth.mjs"
   },
@@ -22,12 +23,17 @@
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
     "@types/node": "^26",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^10",
-    "eslint-config-next": "16.5.3",
+    "jsdom": "^31.3.0",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vite-plus": "1.11.1"
+  },
+  "engines": {
+    "node": "26.x"
   }
 }
