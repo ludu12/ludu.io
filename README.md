@@ -6,7 +6,7 @@ A [Next.js](https://nextjs.org/) app (App Router, TypeScript, Tailwind CSS) depl
 
 ## Development
 
-Requires Node 24.
+Requires Node 26. Run `nvm use` or `fnm use` to switch to it.
 
 ```
 npm install
