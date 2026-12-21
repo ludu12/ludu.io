@@ -8,7 +8,7 @@ Independent software consultant and tech lead with a decade of experience. I mos
 
 ### Dunscombe Consulting LLC [May 2022 – Present]{.date}
 
-My independent software consultancy.
+My independent software consultancy. I use Claude Code and GitHub Copilot heavily on both current projects.
 
 #### [kmōdo](https://www.kmodo.ai/team), Senior Technology Director [May 2022 – Present]{.date}
 
@@ -52,9 +52,9 @@ Software consultant on client projects. After May 2022, I finished the remaining
 
 **Languages:** TypeScript, Java, Rust, C++, Python, C#
 
-**Libraries and frameworks:** React, Tailwind CSS, Effect (TypeScript)
+**Libraries and frameworks:** React, React Native, Node.js, Tailwind CSS, Effect (TypeScript)
 
-**Tools:** Claude Code, GitHub Copilot, Git/GitHub, AWS, Terraform
+**Tools:** Claude Code, GitHub Copilot, Git/GitHub, AWS, Terraform, Docker, Postgres
 
 ## Education
 
