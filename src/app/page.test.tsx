@@ -14,6 +14,6 @@ it('shows the intro, resume and contact links', () => {
     "Hi, I'm Luke"
   );
   expect(href('here')).toBe('/resume.pdf');
-  expect(href('contact me')).toBe('mailto:luke@ludu.io');
+  expect(href('luke@ludu.io')).toBe('mailto:luke@ludu.io');
   expect(href('GitHub')).toBe('https://github.com/ludu12');
 });

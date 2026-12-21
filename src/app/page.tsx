@@ -1,22 +1,19 @@
 import Link from 'next/link';
-import { FaGithub, FaLinkedin, FaRegEnvelope, FaTwitter } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaRegEnvelope } from 'react-icons/fa';
+import CopyButton from '@/components/copy-button';
 import SpotifyCard from '@/components/spotify-card';
 
+const email = 'luke@ludu.io';
 const linkClass = 'text-primary-700 transition hover:text-primary-800';
 
 const socials = [
-  {
-    label: 'Twitter',
-    href: 'https://twitter.com/LukeDunscombe',
-    Icon: FaTwitter,
-  },
   { label: 'GitHub', href: 'https://github.com/ludu12', Icon: FaGithub },
   {
     label: 'LinkedIn',
     href: 'https://www.linkedin.com/in/luke-dunscombe-b9712a8b',
     Icon: FaLinkedin,
   },
-  { label: 'Email', href: 'mailto:luke@ludu.io', Icon: FaRegEnvelope },
+  { label: 'Email', href: `mailto:${email}`, Icon: FaRegEnvelope },
 ];
 
 export default function Home() {
@@ -42,11 +39,11 @@ export default function Home() {
           .
         </p>
         <p className="my-4">
-          Feel free to reach out on any of my social medias, or{' '}
-          <a href="mailto:luke@ludu.io" className={linkClass}>
-            contact me
+          Feel free to reach out on LinkedIn, or email me at{' '}
+          <a href={`mailto:${email}`} className={linkClass}>
+            {email}
           </a>{' '}
-          directly.
+          <CopyButton text={email} label="Copy email address" />
         </p>
         <SpotifyCard />
       </main>
