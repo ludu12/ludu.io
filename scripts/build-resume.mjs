@@ -1,25 +1,49 @@
-// Builds public/resume.pdf from content/resume.md. Requires pandoc and xelatex.
-import { execSync } from 'node:child_process';
+// Builds public/resume.pdf from content/resume.md and content/resume.css.
+// Requires pandoc and Google Chrome. Set CHROME_PATH if Chrome isn't in the
+// default macOS location.
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
-const data = fs.readFileSync('content/resume.md', 'utf-8');
+const CHROME =
+  process.env.CHROME_PATH ??
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const OUTPUT = 'public/resume.pdf';
 
-// Replace header
-const re = /---[\s\S]*?---/;
-const newData = data.replace(
-  re,
-  `
----
-\\pagenumbering{gobble}
----
-# Luke Dunscombe
-Des Moines, IA · dunscombe1@gmail.com · 515-890-7803 · Downloaded from [ludu.io/resume](https://ludu.io/resume)
-`
-);
-fs.writeFileSync('tmp.md', newData);
-execSync(
-  'pandoc -V colorlinks=true -V urlcolor=TealBlue -V toccolor=gray -V geometry:margin=5mm -V mainfont="Georgia" -s -o public/resume.pdf  tmp.md --pdf-engine=xelatex --css pandoc.css'
-);
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'resume-'));
+const html = path.join(tmp, 'resume.html');
+const pdf = path.join(tmp, 'resume.pdf');
 
-// Remove temp
-fs.unlinkSync('tmp.md');
+try {
+  execFileSync('pandoc', [
+    'content/resume.md',
+    '--standalone',
+    '--embed-resources',
+    '--css=content/resume.css',
+    '--metadata=pagetitle:Luke Dunscombe - Resume',
+    '--metadata=lang:en',
+    `--output=${html}`,
+  ]);
+  execFileSync(
+    CHROME,
+    [
+      '--headless=new',
+      `--user-data-dir=${path.join(tmp, 'chrome')}`,
+      '--no-pdf-header-footer',
+      `--print-to-pdf=${pdf}`,
+      pathToFileURL(html).href,
+    ],
+    { stdio: 'ignore', timeout: 30_000 }
+  );
+
+  const pages = fs.readFileSync(pdf, 'latin1').match(/\/Type\s*\/Page\b/g);
+  if (pages?.length !== 1) {
+    throw new Error(`Expected 1 page, got ${pages?.length ?? 0}`);
+  }
+  fs.copyFileSync(pdf, OUTPUT);
+  console.log(`Wrote ${OUTPUT}`);
+} finally {
+  fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 5 });
+}
