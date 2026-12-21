@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     description,
     images: [{ url: '/icon-512.png', width: 512, height: 512, alt: title }],
   },
-  twitter: { card: 'summary', creator: '@LukeDunscombe' },
+  twitter: { card: 'summary' },
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
