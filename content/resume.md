@@ -12,7 +12,7 @@ My independent software consultancy. Agentic coding power user with Claude Code 
 
 #### [kmōdo](https://www.kmodo.ai/team), Senior Technology Director [May 2022 – Present]{.date}
 
-- Lead technology for a life insurance innovation company, combining hands-on engineering with technical leadership
+- Lead technology for a life insurance innovation company, from hands-on engineering to leadership
 
 #### John Deere, Tech Lead [Aug 2022 – Present]{.date}
 
@@ -46,7 +46,7 @@ Software consultant on client projects. After May 2022, I finished the remaining
 
 ## Volunteering
 
-- **[Tech Camp](https://www.techjourney.org/tech-camp/)** (last 5 years): contributor, including leading a session where students built and deployed a live Next.js app
+- **[Tech Camp](https://www.techjourney.org/tech-camp/)** (last 5 years): contributor, and led a session on building and deploying a Next.js app
 - **[DSM Hack](https://dsmhack.org/)** (2020): built a website for a [daycare](http://wonderyearsacademy.org/) in a 48-hour charity hackathon
 
 ## Skills
