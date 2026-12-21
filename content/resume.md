@@ -1,62 +1,61 @@
----
-title: "My Resume"  
-image: 'static/images/profile.jpg'  
----
+# Luke Dunscombe
 
-## Experience  
-### Lean Techniques
-I started working at [Lean Techniques](https://leantechniques.com/) in **September 2018** and have been working
-there since. 
+Des Moines, IA · [luke@ludu.io](mailto:luke@ludu.io) · [ludu.io](https://ludu.io) · [LinkedIn](https://www.linkedin.com/in/luke-dunscombe-b9712a8b) · [GitHub](https://github.com/ludu12)
 
-The projects that I've worked on through Lean Techniques have mostly been product development, along with client consulting.
+Independent software consultant and tech lead with a decade of experience. I mostly build web and mobile applications with TypeScript, React, React Native and Node.js, and deploy them to AWS.
 
-***Almaco, POP-ST (February 2022 - Current)***  
-- Progressive Web Application (React PWA)  
-- On planter UI for seed treatment software  
-- [Almaco](https://www.almaco.com/)
+## Experience
 
-***Music League (July 2021 - Current)***  
-- Mobile Development (React Native + Expo)  
-- App store deployment ([iOS](https://apps.apple.com/us/app/music-league/id1589815321) + [Android](https://play.google.com/store/apps/details?id=com.musicleague.app))  
-- Product development for playlist generating game  
-- [Music League](https://app.musicleague.com)  
+### Dunscombe Consulting LLC [May 2022 – Present]{.date}
 
-***DPTechLink (May 2019 - Current)***  
-- Full stack product development of agriculture fleet management application (React, Node, React-Native)  
-- Greenfield product, short iterative sprints, UX and product-first mentality  
-- [Agistics](http://agistics.com/)  
+My independent software consultancy.
 
-***Corteva (Sep 2018 - May 2019)***  
-- Backend rewrite and migration of [pioneer.com](https://www.pioneer.com/landing) web APIs to **Azure** Cloud (Java + Spring Boot)  
+#### [kmōdo](https://www.kmodo.ai/team), Senior Technology Director [May 2022 – Present]{.date}
 
+- Lead technology for a life insurance innovation company, combining hands-on engineering with technical leadership
 
-### Siemens PLM Software
-My first job out of college was with [Siemens PLM Software](https://www.plm.automation.siemens.com/global/en/products/plm-components/jt-open-toolkit.html)
-in Ames, IA. I started working there in **July 2016** and ended working there in **September 2018**.
-My role there was to develop and maintain a C++ API called JTTK (JT Toolkit).  
+#### John Deere, Tech Lead [Aug 2022 – Present]{.date}
 
-JT is an ISO-standardized 3D modeling file format used in product lifecycle management.
+- Lead the Analyze team for Operations Center, John Deere's farm management platform
+- Subcontractor through [Lean TECHniques](https://leantechniques.com/)
+
+### Lean TECHniques [Sep 2018 – May 2022]{.date}
+
+Software consultant on client projects. After May 2022, I finished the remaining projects as a subcontractor.
+
+#### [Music League](https://musicleague.com) [Jul 2021 – Sep 2023]{.date}
+
+- Mobile app for a playlist-making game, released on [iOS](https://apps.apple.com/us/app/music-league/id1589815321) and [Android](https://play.google.com/store/apps/details?id=com.musicleague.app) (React Native, Expo)
+
+#### [ALMACO](https://www.almaco.com/) [Jan 2022 – Jul 2022]{.date}
+
+- On-planter progressive web app for seed treatment (React)
+
+#### [DP Techlink](https://www.dptechlink.com/) [Jun 2019 – Jun 2022]{.date}
+
+- Full stack development of a new agriculture fleet management product (React, Node.js, React Native)
+
+#### Corteva Agriscience [Sep 2018 – Jun 2019]{.date}
+
+- Rewrote and migrated [pioneer.com](https://www.pioneer.com/landing) web APIs to Azure (Java, Spring Boot)
+
+### Siemens PLM Software [Jun 2016 – Sep 2018]{.date}
+
+- Software engineer in Ames, IA. Developed and maintained [JT Open Toolkit](https://www.siemens.com/en-us/products/plm-components/jt/jt-open-toolkit/), a C++ API for JT, an ISO-standardized 3D modeling file format
 
 ## Volunteering
 
-- [DSM Hack 2020](https://dsmhack.org/): 48 hour charity hackathon where we developed GatsbyJS Static website for a [daycare](http://wonderyearsacademy.org/).
-- [Tech Camp 2021](https://www.techjourney.org/tech-camp/): Lead a session where students learned about web development and deployed a live React (Next.js) application [Pokemon Deck Builder](https://pokeapp-git-final-ludu.vercel.app/).
+- **[Tech Camp](https://www.techjourney.org/tech-camp/)** (last 5 years): contributor, including leading a session where students built and deployed a live Next.js app
+- **[DSM Hack](https://dsmhack.org/)** (2020): built a website for a [daycare](http://wonderyearsacademy.org/) in a 48-hour charity hackathon
 
 ## Skills
-Skills are roughly ordered by proficiency and how well I like them.
 
-***Languages***  
-Typescript/Javascript · CSS · HTML · Node.js · GraphQL · Java · C++ · Python · C#
+**Languages:** TypeScript/JavaScript, CSS, HTML, Node.js, GraphQL, Java, C++, Python, C#
 
-***Libraries/Frameworks***  
-React · React Native · TailwindCSS · Next.js · Express · Remix · Spring Boot · Flask
+**Libraries and frameworks:** React, React Native, Tailwind CSS, Next.js, Express, Remix, Spring Boot, Flask
 
-***Tools***  
-Github/Git · Vercel · AWS* · Azure
-
-*AWS Certified Solutions Architect – Associate
+**Tools:** Git/GitHub, Vercel, AWS, Azure
 
 ## Education
-I graduated from the University of Iowa 🦅 in May 2016 and earned a BSE degree in Electrical/Computer Engineering.
 
-
+**University of Iowa** 🦅 BSE in Electrical/Computer Engineering [May 2016]{.date}

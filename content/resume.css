@@ -1,0 +1,66 @@
+@page {
+  size: letter;
+  margin: 0.55in 0.65in;
+}
+
+body {
+  margin: 0;
+  font: 10.5pt/1.4 Georgia, serif;
+  color: #1f2937;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul {
+  margin: 0;
+}
+
+h1 {
+  font-size: 22pt;
+  line-height: 1.2;
+}
+
+h1 + p {
+  margin-bottom: 8pt;
+}
+
+h2 {
+  margin: 13pt 0 5pt;
+  padding-bottom: 2pt;
+  border-bottom: 1px solid #acd5d8;
+  font-size: 13pt;
+  color: #2c5b5e;
+}
+
+h3 {
+  margin-top: 9pt;
+  font-size: 11.5pt;
+}
+
+h2 + h3 {
+  margin-top: 0;
+}
+
+h4 {
+  margin-top: 6pt;
+  font-size: 10.5pt;
+}
+
+ul {
+  padding-left: 14pt;
+}
+
+a {
+  color: #3e8084;
+  text-decoration: none;
+}
+
+.date {
+  float: right;
+  font-size: 9.5pt;
+  font-weight: normal;
+  color: #4b5563;
+}
