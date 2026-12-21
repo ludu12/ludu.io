@@ -44,10 +44,11 @@ Software consultant on client projects. After May 2022, I finished the remaining
 
 - Software engineer in Ames, IA. Developed and maintained [JT Open Toolkit](https://www.siemens.com/en-us/products/plm-components/jt/jt-open-toolkit/), a C++ API for JT, an ISO-standardized 3D modeling file format
 
-## Volunteering
+## Volunteering and interests
 
 - **[Tech Camp](https://www.techjourney.org/tech-camp/)** (last 5 years): contributor, and led a session on building and deploying a Next.js app
 - **[DSM Hack](https://dsmhack.org/)** (2020): built a website for a [daycare](http://wonderyearsacademy.org/) in a 48-hour charity hackathon
+- **[Advent of Code](https://adventofcode.com/)** (every year): a daily coding challenge each December, which I solve without AI
 
 ## Skills
 
