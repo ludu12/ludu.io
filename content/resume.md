@@ -50,11 +50,11 @@ Software consultant on client projects. After May 2022, I finished the remaining
 
 ## Skills
 
-**Languages:** TypeScript/JavaScript, CSS, HTML, Node.js, GraphQL, Java, C++, Python, C#
+**Languages:** TypeScript, Java, Rust, C++, Python, C#
 
-**Libraries and frameworks:** React, React Native, Tailwind CSS, Next.js, Express, Remix, Spring Boot, Flask
+**Libraries and frameworks:** React, Tailwind CSS, Effect (TypeScript)
 
-**Tools:** Git/GitHub, Vercel, AWS, Azure
+**Tools:** Claude Code, GitHub Copilot, Git/GitHub, AWS, Terraform
 
 ## Education
 
