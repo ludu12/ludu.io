@@ -1,89 +1,65 @@
-import axios from 'axios';
-import qs from 'querystring';
-import { SpotifySong } from './types';
-import CurrentlyPlayingObject = SpotifyApi.CurrentlyPlayingObject;
-import TrackObjectFull = SpotifyApi.TrackObjectFull;
+// Not wired into the site yet. Requires the SPOTIFY_* variables in .env.example.
+import 'server-only';
 
-const getAccessToken = async () => {
-  const response = await axios.post(
-    'https://accounts.spotify.com/api/token',
-    qs.stringify({
-      client_id: process.env.SPOTIFY_CLIENT_ID,
-      client_secret: process.env.SPOTIFY_CLIENT_SECRET,
-      grant_type: 'refresh_token',
-      refresh_token: process.env.SPOTIFY_CLIENT_REFRESH_TOKEN,
-    }),
-    {
-      headers: {
-        'Content-Type': 'application/x-www-form-urlencoded',
-      },
-    }
-  );
-  return response.data;
-};
-
-export async function getCurrentlyPlaying(): Promise<{
-  status: number;
-  data: SpotifySong;
-}> {
-  const { access_token } = await getAccessToken();
-  const response = await axios.get(
-    'https://api.spotify.com/v1/me/player/currently-playing',
-    {
-      headers: {
-        Authorization: `Bearer ${access_token}`,
-      },
-    }
-  );
-
-  const data = response.data as CurrentlyPlayingObject
-
-  if (data.item && data.currently_playing_type === 'track') {
-    const item = data.item as TrackObjectFull
-    const song: SpotifySong = {
-      isPlaying: data.is_playing,
-      album: item.album.name,
-      title: item.name,
-      artist: item.artists.map((a) => a.name).join(', '),
-      albumCoverUrl: item.album.images[0].url,
-      url: data.item.external_urls.spotify,
-    };
-    return { status: 200, data: song };
-  }
-  return { status: response.status, data: response.data };
+export interface SpotifySong {
+  isPlaying: boolean;
+  title: string;
+  artist: string;
+  album: string;
+  albumCoverUrl?: string;
+  url: string;
 }
 
-export async function getRecentlyPlayed(
-  limit = 10
-): Promise<{ status: number; data: SpotifySong[] }> {
-  const { access_token } = await getAccessToken();
-  const response = await axios.get(
-    `https://api.spotify.com/v1/me/player/recently-played?limit=${limit}`,
-    {
-      headers: {
-        Authorization: `Bearer ${access_token}`,
-      },
-    }
-  );
+interface SpotifyTrack {
+  name: string;
+  artists: { name: string }[];
+  album: { name: string; images: { url: string }[] };
+  external_urls: { spotify: string };
+}
 
-  const data = response.data;
+const toSong = (track: SpotifyTrack, isPlaying: boolean): SpotifySong => ({
+  isPlaying,
+  title: track.name,
+  artist: track.artists.map((a) => a.name).join(', '),
+  album: track.album.name,
+  albumCoverUrl: track.album.images[0]?.url,
+  url: track.external_urls.spotify,
+});
 
-  if (data && data.items) {
-    const songs: SpotifySong[] = data.items.map((item: { track: TrackObjectFull }) => {
-      const track = item.track
+async function getAccessToken(): Promise<string> {
+  const res = await fetch('https://accounts.spotify.com/api/token', {
+    method: 'POST',
+    body: new URLSearchParams({
+      grant_type: 'refresh_token',
+      client_id: process.env.SPOTIFY_CLIENT_ID ?? '',
+      client_secret: process.env.SPOTIFY_CLIENT_SECRET ?? '',
+      refresh_token: process.env.SPOTIFY_CLIENT_REFRESH_TOKEN ?? '',
+    }),
+  });
+  if (!res.ok) throw new Error(`Spotify token refresh failed: ${res.status}`);
+  return (await res.json()).access_token;
+}
 
-      return {
-        isPlaying: false,
-        album: track.album.name,
-        title: track.name,
-        artist: track.artists.map((a) => a.name).join(', '),
-        albumCoverUrl: track.album.images[0].url,
-        url: track.external_urls.spotify,
-      };
-    });
+async function spotifyGet(path: string): Promise<Response> {
+  const res = await fetch(`https://api.spotify.com/v1${path}`, {
+    headers: { Authorization: `Bearer ${await getAccessToken()}` },
+  });
+  if (!res.ok) throw new Error(`Spotify ${path} failed: ${res.status}`);
+  return res;
+}
 
-    return { status: 200, data: songs };
-  }
+export async function getCurrentlyPlaying(): Promise<SpotifySong | null> {
+  const res = await spotifyGet('/me/player/currently-playing');
+  // Spotify answers 204 with no body when nothing is playing.
+  if (res.status === 204) return null;
 
-  return { status: response.status, data: response.data };
+  const data = await res.json();
+  if (!data.item || data.currently_playing_type !== 'track') return null;
+  return toSong(data.item, data.is_playing);
+}
+
+export async function getRecentlyPlayed(limit = 10): Promise<SpotifySong[]> {
+  const res = await spotifyGet(`/me/player/recently-played?limit=${limit}`);
+  const data: { items: { track: SpotifyTrack }[] } = await res.json();
+  return data.items.map(({ track }) => toSong(track, false));
 }
