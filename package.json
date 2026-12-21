@@ -11,7 +11,8 @@
     "start": "next start",
     "lint": "eslint",
     "type-check": "next typegen && tsc --noEmit",
-    "resume": "node scripts/build-resume.mjs"
+    "resume": "node scripts/build-resume.mjs",
+    "spotify:auth": "node --env-file=.env.local scripts/spotify-auth.mjs"
   },
   "dependencies": {
     "next": "16.5.3",

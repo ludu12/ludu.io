@@ -3,6 +3,10 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    // Spotify album covers
+    remotePatterns: [new URL('https://i.scdn.co/image/**')],
+  },
   turbopack: {
     rules: {
       '*.css': {

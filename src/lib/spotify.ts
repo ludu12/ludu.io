@@ -1,4 +1,3 @@
-// Not wired into the site yet. Requires the SPOTIFY_* variables in .env.example.
 import 'server-only';
 
 export interface SpotifySong {
@@ -40,26 +39,40 @@ async function getAccessToken(): Promise<string> {
   return (await res.json()).access_token;
 }
 
-async function spotifyGet(path: string): Promise<Response> {
+async function spotifyGet(path: string, token: string): Promise<Response> {
   const res = await fetch(`https://api.spotify.com/v1${path}`, {
-    headers: { Authorization: `Bearer ${await getAccessToken()}` },
+    headers: { Authorization: `Bearer ${token}` },
   });
   if (!res.ok) throw new Error(`Spotify ${path} failed: ${res.status}`);
   return res;
 }
 
-export async function getCurrentlyPlaying(): Promise<SpotifySong | null> {
-  const res = await spotifyGet('/me/player/currently-playing');
+async function getCurrentlyPlaying(token: string): Promise<SpotifySong | null> {
+  const res = await spotifyGet('/me/player/currently-playing', token);
   // Spotify answers 204 with no body when nothing is playing.
   if (res.status === 204) return null;
 
   const data = await res.json();
-  if (!data.item || data.currently_playing_type !== 'track') return null;
-  return toSong(data.item, data.is_playing);
+  // Paused tracks and podcasts fall through to the recently played song.
+  if (!data.is_playing || !data.item) return null;
+  if (data.currently_playing_type !== 'track') return null;
+  return toSong(data.item, true);
 }
 
-export async function getRecentlyPlayed(limit = 10): Promise<SpotifySong[]> {
-  const res = await spotifyGet(`/me/player/recently-played?limit=${limit}`);
+async function getRecentlyPlayed(token: string): Promise<SpotifySong | null> {
+  const res = await spotifyGet('/me/player/recently-played?limit=1', token);
   const data: { items: { track: SpotifyTrack }[] } = await res.json();
-  return data.items.map(({ track }) => toSong(track, false));
+  const latest = data.items[0];
+  return latest ? toSong(latest.track, false) : null;
+}
+
+/** The song playing now, or else the last one played. */
+export async function getLatestSong(): Promise<SpotifySong | null> {
+  const token = await getAccessToken();
+  const current = await getCurrentlyPlaying(token).catch((error) => {
+    // Still show the last song if only this endpoint is failing.
+    console.error(error);
+    return null;
+  });
+  return current ?? getRecentlyPlayed(token);
 }
