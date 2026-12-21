@@ -23,6 +23,10 @@ Other scripts:
 
 Checks and tests use [Vite+](https://viteplus.dev/) (Vitest, Oxlint and Oxfmt), configured in `vite.config.ts`. Next.js still runs `dev` and `build`, so don't use `vp dev` or `vp build`. Pull requests run `check`, `test` and `build` in GitHub Actions.
 
+## Deployments
+
+Vercel deploys `main` to production. Other branches only get a preview if their name starts with `preview/`, such as `preview/new-homepage`. This is set in `vercel.json`.
+
 ## Spotify
 
 The homepage shows what I'm listening to, refreshed about once a minute. The card is hidden if Spotify can't be reached.
